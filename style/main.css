@@ -1,0 +1,54 @@
+
+/* ========================================= */
+/* ОБЩИЕ НАСТРОЙКИ САЙТА                     */
+/* ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #100d20;
+    font-family: Arial, sans-serif;
+}
+
+/* Общая структура всех блоков */
+
+.screen {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+}
+
+/* Убираем стандартные отступы ссылок */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Изображения не должны выходить за границы */
+
+img {
+    max-width: 100%;
+}
+
+/* Отключение анимации прокрутки
+   при соответствующей настройке устройства */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
