@@ -1,0 +1,244 @@
+
+/* ========================================= */
+/* 1. ГЛАВНЫЙ ЭКРАН — HERO                   */
+/* ========================================= */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* ========================================= */
+/* ФОНОВОЕ ИЗОБРАЖЕНИЕ                       */
+/* ========================================= */
+
+.hero .background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background-image: url(../background/bg_1.jpg);
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    transform: scale(1.02);
+}
+
+/* ========================================= */
+/* ЗАТЕМНЕНИЕ И ФОНОВЫЕ ЭФФЕКТЫ              */
+/* ========================================= */
+
+.hero .effects {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 5, 25, 0.05) 0%,
+        rgba(10, 5, 25, 0.05) 65%,
+        rgba(15, 7, 30, 0.5) 85%,
+        #100d20 100%
+    );
+
+    pointer-events: none;
+}
+
+/* ========================================= */
+/* ОСНОВНОЕ СОДЕРЖИМОЕ                       */
+/* ========================================= */
+
+.hero .content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    min-height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 40px 20px;
+}
+
+/* ========================================= */
+/* ЗАГОЛОВОК                                 */
+/* ========================================= */
+
+.hero-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    max-width: 1000px;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.5),
+        0 0 25px rgba(216, 160, 255, 0.5);
+}
+
+.hero-title h1 {
+    font-size: clamp(36px, 5vw, 76px);
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.year-image {
+    display: block;
+    width: min(85vw, 750px);
+    height: auto;
+    margin: 0 auto;
+    filter: drop-shadow(0 0 20px rgba(220, 170, 255, 0.4));
+}
+
+.hero-subtitle {
+    margin-top: 10px;
+    color: #ffffff;
+    font-size: clamp(22px, 3vw, 36px);
+    text-shadow: 0 0 15px rgba(230, 190, 255, 0.8);
+}
+
+/* Дополнительная подпись */
+
+.hero-description {
+    font-size: clamp(15px, 1.5vw, 20px);
+    letter-spacing: 1px;
+}
+
+/* ========================================= */
+/* КНОПКА НАЧАЛА                             */
+/* ========================================= */
+
+.start-button {
+    margin-top: 45px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 40px;
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50px;
+
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+
+    font-size: 18px;
+    font-weight: 600;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.start-button:hover {
+    background: rgba(255, 255, 255, 0.25);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* ========================================= */
+/* СТРЕЛОЧКА ПРОКРУТКИ                       */
+/* ========================================= */
+
+.scroll-box {
+    position: absolute;
+
+    bottom: 30px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scroll-arrow {
+    color: #ffffff;
+
+    font-size: 38px;
+
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.8);
+
+    animation: arrow-bounce 1.8s infinite ease-in-out;
+}
+
+/* Анимация стрелки */
+
+@keyframes arrow-bounce {
+
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: translateY(12px);
+        opacity: 1;
+    }
+
+}
+
+/* ========================================= */
+/* АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ                   */
+/* ========================================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero .background {
+        background-position: center center;
+    }
+
+    .hero-title {
+        gap: 15px;
+    }
+
+    .hero-title h1 {
+        letter-spacing: 1px;
+    }
+
+    .start-button {
+        margin-top: 35px;
+        padding: 13px 30px;
+        font-size: 16px;
+    }
+
+    .scroll-box {
+        bottom: 20px;
+    }
+
+}
